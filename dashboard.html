@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Welcome {{ session['user'] }}</h2>
+
+<form method="POST">
+    <input name="title" placeholder="Job Title" class="form-control"><br>
+    <input name="company" placeholder="Company" class="form-control"><br>
+    <textarea name="description" class="form-control"></textarea><br>
+    <button class="btn btn-primary">Add Job</button>
+</form>
+
+<hr>
+
+{% for job in jobs %}
+<div class="card mt-3 p-3">
+    <h4>{{ job.title }}</h4>
+    <p>{{ job.company }}</p>
+    <p>{{ job.description }}</p>
+
+    <a href="/apply/{{ job.id }}" class="btn btn-success">Apply</a>
+</div>
+{% endfor %}
+
+{% endblock %}

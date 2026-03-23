@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Available Jobs</h2>
+
+<input type="text" id="search" class="form-control" placeholder="Search jobs...">
+
+{% for job in jobs %}
+<div class="card mt-3 p-3 job">
+    <h4>{{ job.title }}</h4>
+    <p>{{ job.company }}</p>
+    <p>{{ job.description }}</p>
+</div>
+{% endfor %}
+
+<script>
+document.getElementById("search").addEventListener("keyup", function(){
+    let val = this.value.toLowerCase();
+    document.querySelectorAll(".job").forEach(job=>{
+        job.style.display = job.innerText.toLowerCase().includes(val) ? "" : "none";
+    });
+});
+</script>
+
+{% endblock %}
